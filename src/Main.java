@@ -6,23 +6,22 @@ public class Main {
         // while still converting to the highest coin possible?
         Scanner in = new Scanner(System.in);
 
-        System.out.println("Enter a dollar amount: ");
-        double amount = in.nextDouble();
-        change(amount);
-
-        System.out.println("Do you have more money to convert? (Y/N): ");
-        String userInput = in.nextLine().trim();
-        if (userInput.equals("Y") )
+        String userInput;
+        do
         {
             System.out.println("Enter a dollar amount: ");
-            amount = in.nextDouble();
+            double amount = in.nextDouble();
             change(amount);
-        }
-         else if (userInput.equals("N") )
-        {
-            System.out.println("Thank you, have a nice day!");
-            System.exit(0);
-        }
+
+
+            do { System.out.print("Do you have more money to convert? (Y/N): ");
+                userInput = in.next().trim();}
+            while (!userInput.equalsIgnoreCase("N") &&
+                    !userInput.equalsIgnoreCase("Y"));
+        } while (userInput.equalsIgnoreCase("Y"));
+        System.out.println("Have a nice day!");
+        in.close();
+        System.exit(0);
     }
     public static void change(double amount) {
         Money money = new Money();

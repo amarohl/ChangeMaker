@@ -5,6 +5,8 @@ public class Money {
     int dimes;
     int quarters;
 
+    int numbCoins;
+
     public double totalToPennies(double total) {
         double temp = total * 100;
         return pennies = (int)temp;
@@ -43,12 +45,18 @@ public class Money {
         return quarters;
     }
 
+    public int numberOfCoins() {
+        numbCoins = pennies + nickles + dimes + quarters;
+        return numbCoins;
+    }
+
     @Override
     public String toString() {
         return "Money consisting of: " + "\n" +
-                "pennies: " + pennies + "\n" +
-                ", nickles: " + nickles + "\n" +
-                ", dimes: " + dimes + "\n" +
-                ", quarters: " + quarters;
+                "Pennies: " + pennies + "\n" +
+                "Nickles: " + nickles + "\n" +
+                "Dimes: " + dimes + "\n" +
+                "Quarters: " + quarters + "\n" +
+                "Total number of Coins: " + numberOfCoins();
     }
 }
